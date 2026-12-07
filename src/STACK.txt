@@ -1,0 +1,123 @@
+' Declaracion de variables globales
+Global Double TokenHeight
+Global Double BlockHeight
+Global Double StackZ      ' Altura actual de la pila
+
+Function main
+    Motor On
+    Power High
+    Speed 30
+    Accel 30, 30
+    SpeedS 500
+    AccelS 5000
+    Tool 1
+
+    Integer i
+    Integer TokenID
+    Integer BlockID
+    Integer TotalTokens
+    Integer TotalBlocks
+
+    TotalTokens = 9
+    TotalBlocks = 9
+    TokenHeight = 6
+    BlockHeight = 6
+    StackZ = 0
+
+    Go Retract_Safe
+
+    ' Cada vuelta apila 1 bloque (abajo) y 1 token (encima)
+    For i = 0 To TotalBlocks
+        BlockID = TotalBlocks - i
+        TokenID = TotalTokens - i
+
+        ' 1) Primero el BLOQUE
+        Call Pick_Infeed_Block(BlockID)
+        Call Place_Stack_Block(StackZ)
+        StackZ = StackZ + BlockHeight
+
+        ' 2) Luego el TOKEN
+        Call Pick_Infeed_Token(TokenID)
+        Call Place_Stack_Token(StackZ)
+        StackZ = StackZ + TokenHeight
+    Next i
+
+    Go Retract_Safe
+Fend
+
+' --- RECOGER DEL INFEED (sin cambios) ---
+
+Function Pick_Infeed_Token(id As Integer)
+    Print "Picking Token from Infeed. Token ID = ", id
+
+    Go Infeed_Token +Z(80 + (id * TokenHeight)) /2 CP
+    Move Infeed_Token +Z(id * TokenHeight)
+    On 8
+    Wait 0.5
+    Move Infeed_Token +X(-1) +Z(80 + (id * TokenHeight)) CP
+Fend
+
+Function Pick_Infeed_Block(id As Integer)
+    Print "Picking Block from Infeed. Block ID = ", id
+
+    Go Infeed_Block +Z(80 + (id * BlockHeight)) CP
+    Move Infeed_Block +Z(id * BlockHeight)
+    On 8
+    Wait 0.5
+    Move Infeed_Block +X(-1) +Y(1) +Z(80 + (id * BlockHeight)) CP
+Fend
+
+' --- COLOCAR EN LA PILA ---
+' Usa como base el punto Align_Block (cuadrado del alignment tray).
+' Si tu pila va en otro punto, cambia Align_Block por ese punto.
+
+Function Place_Stack_Block(z As Double)
+    Print "Placing Block on stack. Stack Z = ", z
+
+    ' Acercarse rapido hasta arriba de la pila
+    Go Align_Block +Z(z + 30) CP
+
+    ' Velocidades lentas para bajar y soltar
+    Speed 10
+    Accel 10, 10
+    SpeedS 100
+    AccelS 500
+
+    Move Align_Block +Z(z + 5)
+    Move Align_Block +Z(z)
+    Off 8
+    Wait 0.5
+    Move Align_Block +Z(z + 5)    ' Sube despacio un poco (sin mover X/Y)
+
+    ' Volver a velocidades normales
+    Speed 30
+    Accel 30, 30
+    SpeedS 500
+    AccelS 5000
+
+    Move Align_Block +Z(z + 30) CP
+Fend
+
+Function Place_Stack_Token(z As Double)
+    Print "Placing Token on stack. Stack Z = ", z
+
+    Go Align_Block +Z(z + 30) CP
+
+    Speed 10
+    Accel 10, 10
+    SpeedS 100
+    AccelS 500
+
+    Move Align_Block +Z(z + 5)
+    Move Align_Block +Z(z)
+    Off 8
+    Wait 0.5
+    Move Align_Block +Z(z + 5)    ' Sube despacio para que el token no se lleve la pieza
+
+    Speed 30
+    Accel 30, 30
+    SpeedS 500
+    AccelS 5000
+
+    Move Align_Block +Z(z + 30) CP
+Fend
