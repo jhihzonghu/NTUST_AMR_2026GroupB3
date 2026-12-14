@@ -106,11 +106,7 @@ The following media documents a complete lap performed by the JetBot while follo
 - **Electrical reliability:** Low or aging battery packs may cause the JetBot to reset or lose motor power.
 - **Single-camera access:** Only one notebook kernel should use the camera at a time.
 
-## 8. Future Work
-
-Future work will use reinforcement learning to build a virtual twin of the EPSON robot arm in a digital environment. The virtual twin will incorporate the arm's kinematic model, workspace limits, tool, local coordinates, and collision boundaries. A reinforcement-learning policy can then be trained in simulation to transfer objects along effective, collision-free paths under multiple placements and obstacle configurations. The best-performing policy and simulated trajectories will be evaluated through a digital-to-physical pipeline, with conservative speed limits and safety checks before deployment on the physical EPSON robot.
-
-## 9. Conclusion
+## 8. Conclusion
 
 The JetBot implementation combines yellow-line following with red-ball obstacle detection and three avoidance strategies. It also provides live widget controls, frame visualization, action recording, saved bypass playback, replay, and battery-voltage checks.
 
