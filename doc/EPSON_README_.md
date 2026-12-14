@@ -29,10 +29,6 @@ We used EPSON RC+ to connect to the robot controller, enable the motors, teach p
 ### 3.2 Pneumatic Control and Calibration
 
 The robot used a vacuum nozzle for handling blocks and tokens. We checked the pneumatic supply at approximately **0.35 MPa** and used robot output **8** to switch vacuum control (`On 8` / `Off 8`). We calibrated the **Tool Center Point (TCP)** and established local coordinate systems for the infeed, alignment fixture, and tray. Accurate TCP and local coordinates were necessary for consistent pickup and placement.
- 
-![Work-cell fixture layout and marked positioning areas](img/s1.jpg)
-
-*Work-cell fixture layout with marked positioning areas.*
 
 ### 3.3 Point Teaching and Programming
 
@@ -76,14 +72,25 @@ This parameterized strategy avoids manually defining a new placement point for e
 
 **Outcome:** The alternating stacking logic and dynamic Z-height calculation are implemented in SPEL+. A complete, stable physical stack has not yet been documented. **Task 2 remains partly completed / not fully validated.**
 
-## 6. Challenges and Lessons Learned
+## 6. Project Media
+
+The following media documents the work-cell layout and EPSON robot setup used during the project.
+
+| Work-cell fixture layout | EPSON robot and fixture |
+|---|---|
+| ![Work-cell fixture layout](media/s1.jpg) | ![EPSON robot positioned above the fixture](media/s2.jpg) |
+| ![EPSON robot work station](media/s3.jpg) | ![Robot gripper and work-cell detail](media/s4.jpg) |
+
+- [Watch the project tutorial video](media/tutorial.mp4)
+
+## 7. Challenges and Lessons Learned
 
 - **Calibration accuracy:** Incorrect TCP or local coordinates can cause missed pickups or unwanted contact. Rechecking tool selection and coordinate frames is essential.
 - **Mechanical-program interaction:** Fixture placement affects taught points; mechanical and programming work must be coordinated.
 - **Safe testing:** Low-speed trials and safe retract points help reduce risk, but physical clearances and emergency-stop readiness must still be verified.
 - **Program validation:** A complete-looking SPEL+ sequence is not equivalent to proven task completion. Loop bounds, pickup confirmation, and physical outcomes require testing.
 
-## 7. Conclusion
+## 8. Conclusion
 
 The team gained practical experience in EPSON robot operation, TCP calibration, local coordinate setup, vacuum I/O control, and SPEL+ programming. Two source files document concrete implementations: a **six-part pick-and-place sequence** and an **alternating stacking routine with dynamic height control**. Both exercises remain **partly completed** because full physical execution and success rates have not been documented. The next priority is to correct the stacking loop, verify pickup and placement behavior, and record test evidence.
 
