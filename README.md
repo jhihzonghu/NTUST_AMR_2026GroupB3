@@ -60,6 +60,10 @@ The JetBot implementation consists of:
         └── contest_avoid_1207.ipynb
 ```
 
+## Future Work
+
+Future work will use reinforcement learning to build a virtual twin of the EPSON robot arm in a digital environment. The virtual twin will model the arm's kinematics, workspace limits, tool frame, coordinate systems, and collision boundaries. The reinforcement-learning policy will be trained to generate effective, collision-free object-transfer paths under varied part placements and obstacle configurations before conservative, safety-checked deployment on the physical robot.
+
 ## Validation Status
 
 Both project reports document implemented software and workflows. Physical-run success counts and repeatability should be recorded through additional testing before they are presented as verified results.
